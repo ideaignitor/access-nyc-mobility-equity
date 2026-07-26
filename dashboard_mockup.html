@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>NYC Mobility Equity Explorer — Dashboard Mockup</title>
+<style>
+  :root {
+    --navy: #0F2A44;
+    --cream: #FAFAF7;
+    --card: #F1EEE6;
+    --amber: #D99441;
+    --slate: #5A6878;
+    --ink: #1A2533;
+    --green: #5A9C70;
+    --yellow: #E8B547;
+    --red: #C56B5B;
+    --divider: #DCD7CC;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; padding: 32px;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Calibri, sans-serif;
+    background: #E8E5DD;
+    color: var(--ink);
+    -webkit-font-smoothing: antialiased;
+  }
+  .mockup {
+    max-width: 1100px; margin: 0 auto;
+    background: var(--cream);
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 10px 40px rgba(0,0,0,0.12);
+  }
+  .header {
+    background: var(--navy); color: white;
+    padding: 16px 24px;
+    display: flex; align-items: center; justify-content: space-between;
+    border-bottom: 3px solid var(--amber);
+  }
+  .logo { display: flex; align-items: center; gap: 12px; }
+  .logo-chip {
+    width: 32px; height: 32px; border-radius: 7px;
+    background: var(--amber); color: var(--navy);
+    display: flex; align-items: center; justify-content: center;
+    font-weight: 700; font-size: 16px;
+  }
+  .logo-text { font-size: 15px; font-weight: 600; }
+  .logo-text small {
+    display: block; font-size: 10px; opacity: 0.7; font-weight: 400; letter-spacing: 1px;
+  }
+  nav { display: flex; gap: 22px; font-size: 13px; }
+  nav span { opacity: 0.7; padding-bottom: 4px; }
+  nav span.active { opacity: 1; border-bottom: 2px solid var(--amber); }
+  .body { padding: 22px 26px; }
+  .kpis { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-bottom: 20px; }
+  .kpi {
+    background: white; border-radius: 10px; padding: 14px 16px;
+    border: 1px solid var(--divider);
+  }
+  .kpi-label { font-size: 10px; color: var(--slate); text-transform: uppercase; letter-spacing: 1px; }
+  .kpi-value { font-size: 28px; font-weight: 700; margin-top: 4px; }
+  .kpi-sub { font-size: 11px; color: var(--slate); margin-top: 2px; }
+  .kpi-value.danger { color: var(--red); }
+
+  .grid-main {
+    display: grid; grid-template-columns: 1.1fr 1.1fr 1fr; gap: 14px; margin-bottom: 16px;
+  }
+  .panel {
+    background: white; border-radius: 10px; padding: 16px 18px;
+    border: 1px solid var(--divider);
+  }
+  .panel h3 { font-size: 13px; margin: 0 0 4px; font-weight: 600; }
+  .panel-sub { font-size: 11px; color: var(--slate); margin-bottom: 14px; }
+  .panel-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 4px; }
+  .panel-header .badge {
+    font-size: 10px; padding: 2px 8px; border-radius: 10px;
+    background: var(--card); color: var(--ink);
+  }
+
+  .bar-row { display: grid; grid-template-columns: 90px 1fr 50px; align-items: center; gap: 8px; margin-bottom: 10px; font-size: 12px; }
+  .bar-track { height: 16px; background: var(--card); border-radius: 4px; overflow: hidden; }
+  .bar-fill { height: 100%; border-radius: 4px; }
+  .bar-value { font-weight: 600; text-align: right; }
+
+  .priority-list { display: flex; flex-direction: column; gap: 8px; }
+  .priority-item {
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 10px 12px; border: 1px solid var(--divider); border-radius: 8px;
+  }
+  .priority-name { font-size: 13px; font-weight: 600; }
+  .priority-meta { font-size: 11px; color: var(--slate); margin-top: 2px; }
+  .priority-score { font-size: 18px; font-weight: 700; color: var(--navy); }
+  .pill {
+    font-size: 10px; padding: 2px 8px; border-radius: 10px;
+    text-transform: uppercase; letter-spacing: 0.5px; font-weight: 600;
+  }
+  .pill.severe { background: #FCEBEB; color: #791F1F; }
+  .pill.high { background: #FAEEDA; color: #633806; }
+
+  .dir-table { width: 100%; border-collapse: collapse; font-size: 12px; }
+  .dir-table th { text-align: left; padding: 7px 8px; font-weight: 600; color: var(--slate); border-bottom: 1px solid var(--divider); font-size: 10px; text-transform: uppercase; letter-spacing: 0.5px; }
+  .dir-table td { padding: 8px; border-bottom: 1px solid var(--divider); }
+  .dir-yes { color: var(--green); font-weight: 600; }
+  .dir-no { color: var(--red); font-weight: 600; }
+
+  .legend { display: flex; gap: 14px; margin-top: 10px; padding-top: 10px; border-top: 1px solid var(--divider); font-size: 10px; color: var(--slate); }
+  .legend-dot { display: inline-block; width: 8px; height: 8px; border-radius: 2px; margin-right: 4px; vertical-align: middle; }
+</style>
+</head>
+<body>
+<div class="mockup">
+
+  <div class="header">
+    <div class="logo">
+      <div class="logo-chip">M</div>
+      <div class="logo-text">
+        NYC Mobility Equity Explorer
+        <small>EQUITY DASHBOARD · PHASE 1</small>
+      </div>
+    </div>
+    <nav>
+      <span class="active">Overview</span>
+      <span>Stations</span>
+      <span>Priorities</span>
+      <span>Progress</span>
+    </nav>
+  </div>
+
+  <div class="body">
+
+    <div class="kpis">
+      <div class="kpi"><div class="kpi-label">Total stations</div><div class="kpi-value">496</div><div class="kpi-sub">across 5 boroughs</div></div>
+      <div class="kpi"><div class="kpi-label">Fully accessible</div><div class="kpi-value">162</div><div class="kpi-sub">32.7% of system</div></div>
+      <div class="kpi"><div class="kpi-label">Inaccessible</div><div class="kpi-value danger">325</div><div class="kpi-sub">need investment by 2055</div></div>
+      <div class="kpi"><div class="kpi-label">Borough equity gap</div><div class="kpi-value">16.4 pts</div><div class="kpi-sub">Manhattan → Brooklyn</div></div>
+    </div>
+
+    <div class="grid-main">
+
+      <div class="panel">
+        <div class="panel-header">
+          <h3>Borough accessibility ranking</h3>
+          <span class="badge">MTA data · 496 stations</span>
+        </div>
+        <div class="panel-sub">% of stations fully ADA accessible</div>
+        <div class="bar-row"><span>Manhattan</span><div class="bar-track"><div class="bar-fill" style="width:69.7%; background:#E8B547;"></div></div><span class="bar-value">41.8%</span></div>
+        <div class="bar-row"><span>Queens</span><div class="bar-track"><div class="bar-fill" style="width:56.2%; background:#E8B547;"></div></div><span class="bar-value">33.7%</span></div>
+        <div class="bar-row"><span>Bronx</span><div class="bar-track"><div class="bar-fill" style="width:50%; background:#E8B547;"></div></div><span class="bar-value">30.0%</span></div>
+        <div class="bar-row"><span>Staten Island</span><div class="bar-track"><div class="bar-fill" style="width:47.7%; background:#C56B5B;"></div></div><span class="bar-value">28.6%</span></div>
+        <div class="bar-row"><span>Brooklyn</span><div class="bar-track"><div class="bar-fill" style="width:42.3%; background:#C56B5B;"></div></div><span class="bar-value">25.4%</span></div>
+        <div class="legend">
+          <span><span class="legend-dot" style="background:#E8B547;"></span>Moderate (30–50%)</span>
+          <span><span class="legend-dot" style="background:#C56B5B;"></span>Desert (&lt; 30%)</span>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-header">
+          <h3>Neighborhood corridors at risk</h3>
+          <span class="badge">Top 5 worst lines</span>
+        </div>
+        <div class="panel-sub">Line-level drill-down · 26.8-pt gap vs best corridor</div>
+        <div class="bar-row"><span>West End</span><div class="bar-track"><div class="bar-fill" style="width:37.1%; background:#C56B5B;"></div></div><span class="bar-value">16.7%</span></div>
+        <div class="bar-row"><span>Jamaica</span><div class="bar-track"><div class="bar-fill" style="width:39.8%; background:#C56B5B;"></div></div><span class="bar-value">17.9%</span></div>
+        <div class="bar-row"><span>Dyre Av</span><div class="bar-track"><div class="bar-fill" style="width:44.4%; background:#C56B5B;"></div></div><span class="bar-value">20.0%</span></div>
+        <div class="bar-row"><span>Astoria</span><div class="bar-track"><div class="bar-fill" style="width:49.3%; background:#C56B5B;"></div></div><span class="bar-value">22.2%</span></div>
+        <div class="bar-row"><span>Sea Beach</span><div class="bar-track"><div class="bar-fill" style="width:49.3%; background:#C56B5B;"></div></div><span class="bar-value">22.2%</span></div>
+        <div class="legend">
+          <span style="font-style: italic;">7 of 10 worst in Brooklyn or Bronx</span>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-header">
+          <h3>Recommended next investments</h3>
+          <span class="badge">Top 3</span>
+        </div>
+        <div class="panel-sub">Ranked by accessibility gap × surrounding need</div>
+        <div class="priority-list">
+          <div class="priority-item">
+            <div>
+              <div class="priority-name">Church Av (Brooklyn)</div>
+              <div class="priority-meta">B/Q line · No ADA access</div>
+            </div>
+            <div style="text-align: right;">
+              <div class="priority-score">94</div>
+              <span class="pill severe">Priority</span>
+            </div>
+          </div>
+          <div class="priority-item">
+            <div>
+              <div class="priority-name">Fordham Rd (Bronx)</div>
+              <div class="priority-meta">B/D line · No ADA access</div>
+            </div>
+            <div style="text-align: right;">
+              <div class="priority-score">89</div>
+              <span class="pill severe">Priority</span>
+            </div>
+          </div>
+          <div class="priority-item">
+            <div>
+              <div class="priority-name">Tompkinsville (Staten Island)</div>
+              <div class="priority-meta">SIR · Northbound only</div>
+            </div>
+            <div style="text-align: right;">
+              <div class="priority-score">81</div>
+              <span class="pill high">High</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+  </div>
+</div>
+</body>
+</html>

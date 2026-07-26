@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>AccessNY — Rider App Mockup</title>
+<style>
+  :root {
+    --navy: #0F2A44;
+    --amber: #D99441;
+    --green: #5A9C70;
+    --yellow: #E8B547;
+    --red: #C56B5B;
+    --slate: #5A6878;
+    --ink: #1A2533;
+    --divider: #DCD7CC;
+    --bg: #E8E5DD;
+    --card: #F5F2EB;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; padding: 40px 20px;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Calibri, sans-serif;
+    background: var(--bg);
+    min-height: 100vh;
+    display: flex; align-items: center; justify-content: center;
+    color: var(--ink);
+    -webkit-font-smoothing: antialiased;
+  }
+  .phone {
+    width: 360px;
+    background: black;
+    border-radius: 42px;
+    padding: 10px;
+    box-shadow: 0 24px 48px rgba(0,0,0,0.25);
+  }
+  .screen {
+    background: white;
+    border-radius: 32px;
+    overflow: hidden;
+  }
+  .statusbar {
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 10px 22px 6px;
+    font-size: 12px; font-weight: 600;
+  }
+  .icons-right { display: flex; align-items: center; gap: 5px; font-size: 11px; }
+
+  .appheader {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 8px 18px 14px;
+  }
+  .applogo {
+    display: flex; align-items: center; gap: 8px;
+    font-size: 17px; font-weight: 600;
+  }
+  .applogo .icon {
+    width: 24px; height: 24px; border-radius: 50%;
+    background: #E0EBFA; color: #185FA5;
+    display: flex; align-items: center; justify-content: center;
+    font-weight: 700; font-size: 13px;
+  }
+
+  .content { padding: 0 16px 14px; }
+
+  .route-card {
+    background: #F5F2EB;
+    border-radius: 12px;
+    padding: 12px 14px;
+    margin-bottom: 14px;
+  }
+  .route-row {
+    display: flex; align-items: center; gap: 10px; font-size: 13px;
+  }
+  .route-row .dot { width: 10px; height: 10px; border-radius: 50%; flex-shrink: 0; }
+  .route-row .dot.from { background: var(--green); }
+  .route-row .dot.to { background: #185FA5; }
+  .route-row .label { color: var(--slate); }
+  .route-row .name { font-weight: 600; }
+  .route-divider {
+    height: 1px; background: var(--divider); margin: 6px 0 6px 18px;
+  }
+
+  .confidence {
+    background: #FAEEDA;
+    border-radius: 12px;
+    padding: 14px 16px;
+    margin-bottom: 14px;
+  }
+  .confidence-header {
+    display: flex; align-items: center; justify-content: space-between;
+    margin-bottom: 8px;
+  }
+  .confidence-label {
+    font-size: 10px; font-weight: 700; color: #633806; letter-spacing: 1.2px;
+  }
+  .confidence-pill {
+    font-size: 10px; padding: 3px 9px; background: #D99441; color: #2C1700;
+    border-radius: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px;
+  }
+  .confidence-msg {
+    font-size: 14px; color: #2C1700; font-weight: 600; line-height: 1.4;
+  }
+  .confidence-route {
+    margin-top: 10px; padding-top: 10px; border-top: 1px solid rgba(0,0,0,0.1);
+    font-size: 12px; color: #633806; display: flex; align-items: center; gap: 6px;
+  }
+
+  .section-label {
+    font-size: 10px; font-weight: 700; color: var(--slate);
+    letter-spacing: 0.8px; margin-bottom: 8px;
+  }
+
+  .status-list {
+    border: 1px solid var(--divider);
+    border-radius: 10px;
+    overflow: hidden;
+    margin-bottom: 14px;
+  }
+  .status-item {
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 11px 12px;
+    border-bottom: 1px solid var(--divider);
+  }
+  .status-item:last-child { border-bottom: none; }
+  .status-name { font-size: 13px; font-weight: 600; }
+  .status-sub { font-size: 11px; margin-top: 2px; }
+  .status-sub.ok { color: var(--green); }
+  .status-sub.bad { color: var(--red); }
+  .status-icon { font-size: 18px; font-weight: 700; }
+  .status-icon.ok { color: var(--green); }
+  .status-icon.bad { color: var(--red); }
+
+  .saved {
+    display: flex; gap: 8px;
+    margin-bottom: 14px;
+  }
+  .saved-item {
+    flex: 1;
+    padding: 8px 10px;
+    border: 1px solid var(--divider);
+    border-radius: 10px;
+  }
+  .saved-icon { font-size: 14px; color: var(--slate); }
+  .saved-label { font-size: 11px; color: var(--slate); margin-top: 2px; }
+  .saved-name { font-size: 12px; font-weight: 600; }
+
+  .bottomnav {
+    display: flex; justify-content: space-around; align-items: center;
+    padding: 10px 0 14px;
+    border-top: 1px solid var(--divider);
+  }
+  .navitem {
+    display: flex; flex-direction: column; align-items: center; gap: 2px;
+    color: var(--slate); font-size: 10px;
+  }
+  .navitem.active { color: #185FA5; }
+  .navitem .icon { font-size: 20px; }
+</style>
+</head>
+<body>
+
+<div class="phone">
+  <div class="screen">
+
+    <div class="statusbar">
+      <span>9:41</span>
+      <div class="icons-right">
+        <span>📶</span>
+        <span>🔋</span>
+      </div>
+    </div>
+
+    <div class="appheader">
+      <div class="applogo">
+        <div class="icon">♿</div>
+        <span>AccessNY</span>
+      </div>
+      <span style="font-size: 18px; color: var(--slate);">🔔</span>
+    </div>
+
+    <div class="content">
+
+      <div class="route-card">
+        <div class="route-row">
+          <span class="dot from"></span>
+          <span class="label">From</span>
+          <span class="name">86 St (Q line)</span>
+        </div>
+        <div class="route-divider"></div>
+        <div class="route-row">
+          <span class="dot to"></span>
+          <span class="label">To</span>
+          <span class="name">Bowling Green</span>
+        </div>
+      </div>
+
+      <div class="confidence">
+        <div class="confidence-header">
+          <span class="confidence-label">TRIP CONFIDENCE</span>
+          <span class="confidence-pill">Caution</span>
+        </div>
+        <div class="confidence-msg">Your destination is accessible — but the elevator at 86 St is currently out.</div>
+        <div class="confidence-route">
+          <span>↗</span>
+          <span>Try 96 St instead (accessible, 4 min walk)</span>
+        </div>
+      </div>
+
+      <div class="section-label">LIVE ELEVATOR STATUS</div>
+      <div class="status-list">
+        <div class="status-item">
+          <div>
+            <div class="status-name">86 St (Q)</div>
+            <div class="status-sub bad">Street → mezzanine elevator out</div>
+          </div>
+          <span class="status-icon bad">✗</span>
+        </div>
+        <div class="status-item">
+          <div>
+            <div class="status-name">96 St (Q)</div>
+            <div class="status-sub ok">All elevators working</div>
+          </div>
+          <span class="status-icon ok">✓</span>
+        </div>
+        <div class="status-item">
+          <div>
+            <div class="status-name">Bowling Green</div>
+            <div class="status-sub ok">All elevators working</div>
+          </div>
+          <span class="status-icon ok">✓</span>
+        </div>
+      </div>
+
+      <div class="section-label">SAVED</div>
+      <div class="saved">
+        <div class="saved-item">
+          <div class="saved-icon">🏠</div>
+          <div class="saved-label">Home</div>
+          <div class="saved-name">86 St</div>
+        </div>
+        <div class="saved-item">
+          <div class="saved-icon">💼</div>
+          <div class="saved-label">Work</div>
+          <div class="saved-name">Bowling Green</div>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="bottomnav">
+      <div class="navitem active">
+        <span class="icon">🗺️</span>
+        <span>Trips</span>
+      </div>
+      <div class="navitem">
+        <span class="icon">📍</span>
+        <span>Map</span>
+      </div>
+      <div class="navitem">
+        <span class="icon">🚩</span>
+        <span>Report</span>
+      </div>
+      <div class="navitem">
+        <span class="icon">👤</span>
+        <span>Profile</span>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+</body>
+</html>

@@ -1,0 +1,931 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AccessNY — Clickable Prototype</title>
+<style>
+  :root {
+    --navy: #0F2A44;
+    --amber: #D99441;
+    --green: #5A9C70;
+    --yellow: #E8B547;
+    --red: #C56B5B;
+    --slate: #5A6878;
+    --ink: #1A2533;
+    --divider: #DCD7CC;
+    --bg: #E8E5DD;
+    --card: #F5F2EB;
+    --info: #185FA5;
+    --info-bg: #E0EBFA;
+  }
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0; padding: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Calibri, sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+    -webkit-font-smoothing: antialiased;
+    min-height: 100vh;
+  }
+  body {
+    display: flex; align-items: center; justify-content: center;
+    padding: 30px 20px;
+  }
+
+  /* ===== Phone frame ===== */
+  .phone {
+    width: 380px;
+    background: black;
+    border-radius: 44px;
+    padding: 10px;
+    box-shadow: 0 24px 56px rgba(0,0,0,0.28);
+    position: relative;
+  }
+  .screen-container {
+    background: white;
+    border-radius: 34px;
+    overflow: hidden;
+    position: relative;
+    min-height: 760px;
+    display: flex; flex-direction: column;
+  }
+
+  /* ===== Status bar (constant) ===== */
+  .statusbar {
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 10px 24px 4px;
+    font-size: 12px; font-weight: 600;
+    flex-shrink: 0;
+  }
+  .icons-right { display: flex; gap: 6px; font-size: 11px; }
+
+  /* ===== App header ===== */
+  .appheader {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 6px 18px 14px;
+    flex-shrink: 0;
+  }
+  .appheader.with-back {
+    border-bottom: 1px solid var(--divider);
+    gap: 10px;
+  }
+  .appheader.with-back .header-title {
+    font-size: 17px; font-weight: 600;
+    flex: 1;
+  }
+  .back-arrow {
+    font-size: 24px; color: var(--slate);
+    cursor: pointer; user-select: none;
+    padding: 0 4px;
+  }
+  .back-arrow:hover { color: var(--ink); }
+
+  .applogo {
+    display: flex; align-items: center; gap: 8px;
+    font-size: 17px; font-weight: 600;
+  }
+  .applogo .icon {
+    width: 26px; height: 26px; border-radius: 50%;
+    background: #E0EBFA; color: #185FA5;
+    display: flex; align-items: center; justify-content: center;
+    font-weight: 700; font-size: 14px;
+  }
+  .bell {
+    font-size: 18px; color: var(--slate);
+    cursor: pointer;
+  }
+
+  /* ===== Screen visibility ===== */
+  .screen { display: none; flex: 1; flex-direction: column; }
+  .screen.active { display: flex; }
+  .content {
+    padding: 0 16px 14px;
+    flex: 1;
+    overflow-y: auto;
+  }
+
+  /* ===== Section labels ===== */
+  .section-label {
+    font-size: 10px; font-weight: 700; color: var(--slate);
+    letter-spacing: 0.8px; margin-bottom: 8px; margin-top: 4px;
+  }
+
+  /* ===== TRIPS screen ===== */
+  .route-card {
+    background: #F5F2EB;
+    border-radius: 12px;
+    padding: 12px 14px;
+    margin-bottom: 14px;
+  }
+  .route-row {
+    display: flex; align-items: center; gap: 10px; font-size: 13px;
+  }
+  .route-row .dot { width: 10px; height: 10px; border-radius: 50%; flex-shrink: 0; }
+  .route-row .dot.from { background: var(--green); }
+  .route-row .dot.to { background: var(--info); }
+  .route-row .label { color: var(--slate); width: 32px; }
+  .route-row input {
+    border: none;
+    background: transparent;
+    font-weight: 600;
+    color: var(--ink);
+    font-size: 13px;
+    flex: 1;
+    padding: 4px 0;
+    outline: none;
+    font-family: inherit;
+  }
+  .route-row input:focus {
+    background: #FFFBF2;
+    padding-left: 6px;
+    border-radius: 4px;
+  }
+  .route-divider {
+    height: 1px; background: var(--divider); margin: 6px 0 6px 20px;
+  }
+
+  .confidence {
+    background: #FAEEDA;
+    border-radius: 12px;
+    padding: 14px 16px;
+    margin-bottom: 14px;
+  }
+  .confidence-header {
+    display: flex; align-items: center; justify-content: space-between;
+    margin-bottom: 8px;
+  }
+  .confidence-label {
+    font-size: 10px; font-weight: 700; color: #633806; letter-spacing: 1.2px;
+  }
+  .confidence-pill {
+    font-size: 10px; padding: 3px 9px; background: #D99441; color: #2C1700;
+    border-radius: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px;
+  }
+  .confidence-msg {
+    font-size: 14px; color: #2C1700; font-weight: 600; line-height: 1.4;
+  }
+  .confidence-route {
+    margin-top: 10px; padding-top: 10px; border-top: 1px solid rgba(0,0,0,0.1);
+    font-size: 12px; color: #633806; display: flex; align-items: center; gap: 6px;
+    cursor: pointer;
+  }
+  .confidence-route:hover { color: #432505; }
+
+  .status-list {
+    border: 1px solid var(--divider);
+    border-radius: 10px;
+    overflow: hidden;
+    margin-bottom: 14px;
+  }
+  .status-item {
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 11px 12px;
+    border-bottom: 1px solid var(--divider);
+  }
+  .status-item:last-child { border-bottom: none; }
+  .status-name { font-size: 13px; font-weight: 600; }
+  .status-sub { font-size: 11px; margin-top: 2px; }
+  .status-sub.ok { color: var(--green); }
+  .status-sub.bad { color: var(--red); }
+  .status-icon { font-size: 18px; font-weight: 700; }
+  .status-icon.ok { color: var(--green); }
+  .status-icon.bad { color: var(--red); }
+
+  /* Star ratings — refreshed every 24h */
+  .star-row {
+    font-size: 11px;
+    color: var(--slate);
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin: 4px 0 3px;
+  }
+  .stars {
+    color: var(--amber);
+    letter-spacing: 1.5px;
+    font-size: 12px;
+  }
+  .star-meta { color: var(--slate); }
+  .star-meta b { color: var(--ink); font-weight: 600; }
+  .trend-up { color: var(--green); font-weight: 700; }
+  .trend-down { color: var(--red); font-weight: 700; }
+  .trend-stable { color: var(--slate); font-weight: 700; }
+
+  .section-caption {
+    font-size: 10px; color: var(--slate);
+    margin: -6px 0 8px;
+    font-style: italic;
+  }
+
+  .saved {
+    display: flex; gap: 8px;
+    margin-bottom: 14px;
+  }
+  .saved-item {
+    flex: 1;
+    padding: 8px 10px;
+    border: 1px solid var(--divider);
+    border-radius: 10px;
+    cursor: pointer;
+  }
+  .saved-item:hover { background: var(--card); }
+  .saved-icon { font-size: 14px; color: var(--slate); }
+  .saved-label { font-size: 11px; color: var(--slate); margin-top: 2px; }
+  .saved-name { font-size: 12px; font-weight: 600; }
+
+  /* ===== REPORT screen ===== */
+  .photo-mock {
+    height: 160px;
+    background: linear-gradient(135deg, #c8b89b 0%, #a89580 50%, #8a7560 100%);
+    border-radius: 12px;
+    margin-bottom: 14px;
+    position: relative;
+    display: flex; align-items: flex-end;
+    padding: 12px;
+    cursor: pointer;
+  }
+  .photo-tag {
+    background: rgba(0,0,0,0.7); color: white;
+    padding: 4px 10px; border-radius: 12px;
+    font-size: 11px; font-weight: 500;
+  }
+  .field-label {
+    font-size: 11px; font-weight: 600; color: var(--slate);
+    text-transform: uppercase; letter-spacing: 0.5px;
+    margin-bottom: 6px; margin-top: 14px;
+  }
+  .field {
+    padding: 10px 12px;
+    border: 1px solid var(--divider);
+    border-radius: 8px;
+    font-size: 13px;
+    background: white;
+    display: flex; align-items: center; justify-content: space-between;
+  }
+  .field.has-value { font-weight: 500; }
+  .pill-group {
+    display: flex; flex-wrap: wrap; gap: 6px;
+  }
+  .category-pill {
+    padding: 6px 12px; border-radius: 14px;
+    font-size: 12px;
+    border: 1px solid var(--divider);
+    background: white;
+    cursor: pointer;
+    user-select: none;
+    transition: all 0.15s;
+  }
+  .category-pill:hover {
+    border-color: var(--amber);
+  }
+  .category-pill.selected {
+    background: #FAEEDA; border-color: var(--amber); color: #633806; font-weight: 600;
+  }
+  .description {
+    border: 1px solid var(--divider);
+    border-radius: 8px;
+    padding: 10px 12px;
+    min-height: 60px;
+    font-size: 12px;
+    color: var(--ink);
+    background: white;
+    width: 100%;
+    resize: none;
+    font-family: inherit;
+    outline: none;
+  }
+  .description:focus { border-color: var(--amber); }
+  .submit-btn {
+    background: var(--navy); color: white;
+    padding: 14px 16px; border-radius: 12px;
+    font-size: 14px; font-weight: 600;
+    text-align: center;
+    margin-top: 18px;
+    cursor: pointer;
+    user-select: none;
+    transition: background 0.15s;
+  }
+  .submit-btn:hover { background: #1A3A5C; }
+  .submit-sub {
+    text-align: center; font-size: 10px;
+    color: var(--slate); margin-top: 6px;
+  }
+
+  /* ===== MAP screen ===== */
+  .map-area {
+    height: 170px;
+    background: #E8EEF0;
+    border-radius: 12px;
+    margin-bottom: 14px;
+    position: relative;
+    overflow: hidden;
+    background-image:
+      linear-gradient(90deg, #DDE5EA 1px, transparent 1px),
+      linear-gradient(180deg, #DDE5EA 1px, transparent 1px);
+    background-size: 30px 30px;
+  }
+  .map-pin {
+    position: absolute;
+    width: 18px; height: 18px;
+    border-radius: 50%;
+    border: 2px solid white;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.2);
+  }
+  .map-pin.red { background: var(--red); }
+  .map-pin.amber { background: var(--amber); }
+  .map-pin.cluster {
+    width: 26px; height: 26px;
+    background: var(--red);
+    color: white;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 11px; font-weight: 700;
+  }
+  .you-here {
+    position: absolute;
+    width: 14px; height: 14px;
+    border-radius: 50%;
+    background: var(--info);
+    border: 3px solid white;
+    box-shadow: 0 0 0 4px rgba(24, 95, 165, 0.2);
+  }
+  .hazard-item {
+    padding: 12px 14px;
+    border: 1px solid var(--divider);
+    border-radius: 10px;
+    margin-bottom: 8px;
+  }
+  .hazard-header {
+    display: flex; justify-content: space-between; align-items: baseline;
+    margin-bottom: 4px;
+  }
+  .hazard-type { font-size: 13px; font-weight: 600; }
+  .hazard-meta { font-size: 10px; color: var(--slate); }
+  .hazard-location { font-size: 11px; color: var(--slate); }
+  .hazard-count {
+    font-size: 10px;
+    padding: 2px 8px;
+    background: #FCEBEB;
+    color: #791F1F;
+    border-radius: 10px;
+    font-weight: 600;
+    margin-top: 6px;
+    display: inline-block;
+  }
+  .alerts-toggle {
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 12px 14px;
+    background: #FAEEDA;
+    border-radius: 10px;
+    margin-top: 12px;
+    cursor: pointer;
+    user-select: none;
+  }
+  .toggle-info { font-size: 12px; }
+  .toggle-title { font-weight: 600; color: #633806; }
+  .toggle-sub { font-size: 10px; color: #854F0B; margin-top: 2px; }
+  .toggle-switch {
+    width: 38px; height: 22px;
+    background: #C9C2B0;
+    border-radius: 12px;
+    position: relative;
+    transition: background 0.2s;
+  }
+  .toggle-switch::after {
+    content: ""; position: absolute;
+    left: 2px; top: 2px;
+    width: 18px; height: 18px;
+    background: white;
+    border-radius: 50%;
+    transition: left 0.2s;
+  }
+  .toggle-switch.on { background: var(--amber); }
+  .toggle-switch.on::after { left: 18px; }
+
+  /* ===== PROFILE (Get help) screen ===== */
+  .hotline-card {
+    display: flex; align-items: center; gap: 14px;
+    padding: 16px;
+    border: 1px solid var(--divider);
+    border-radius: 12px;
+    margin-bottom: 10px;
+    background: white;
+    text-decoration: none;
+    color: inherit;
+    transition: background 0.15s;
+  }
+  .hotline-card:hover { background: var(--card); }
+  .hotline-card.emergency {
+    background: #FCEBEB;
+    border-color: #E24B4A;
+  }
+  .hotline-card.emergency:hover { background: #F7DCDC; }
+  .hotline-icon {
+    width: 44px; height: 44px;
+    border-radius: 22px;
+    background: var(--info-bg);
+    color: var(--info);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 16px; font-weight: 700;
+    flex-shrink: 0;
+  }
+  .hotline-icon.amber-bg { background: #FAEEDA; color: #633806; }
+  .hotline-icon.green-bg { background: #E5F0E8; color: #2F5A38; font-size: 20px; }
+  .hotline-icon.red-bg { background: #F7C1C1; color: #791F1F; }
+  .hotline-body { flex: 1; }
+  .hotline-name { font-size: 14px; font-weight: 600; }
+  .hotline-sub { font-size: 11px; color: var(--slate); margin-top: 2px; line-height: 1.4; }
+  .hotline-card.emergency .hotline-name,
+  .hotline-card.emergency .hotline-sub,
+  .hotline-card.emergency .hotline-arrow { color: #791F1F; }
+  .hotline-arrow { color: var(--slate); font-size: 18px; }
+
+  /* ===== Bottom nav (constant) ===== */
+  .bottomnav {
+    display: flex; justify-content: space-around; align-items: center;
+    padding: 10px 0 14px;
+    border-top: 1px solid var(--divider);
+    flex-shrink: 0;
+    background: white;
+  }
+  .navitem {
+    display: flex; flex-direction: column; align-items: center; gap: 2px;
+    color: var(--slate); font-size: 10px;
+    cursor: pointer;
+    user-select: none;
+    padding: 4px 12px;
+    border-radius: 8px;
+    transition: color 0.15s;
+  }
+  .navitem .icon { font-size: 20px; }
+  .navitem:hover { color: var(--ink); }
+  .navitem.active { color: var(--info); }
+
+  /* ===== Toast ===== */
+  .toast {
+    position: absolute;
+    bottom: 90px; left: 50%;
+    transform: translateX(-50%) translateY(20px);
+    background: var(--ink); color: white;
+    padding: 10px 16px;
+    border-radius: 24px;
+    font-size: 12px;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.25s, transform 0.25s;
+    z-index: 50;
+    white-space: nowrap;
+  }
+  .toast.show {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+  }
+
+  /* ===== Success modal ===== */
+  .modal-backdrop {
+    position: absolute;
+    inset: 0;
+    background: rgba(15, 42, 68, 0.55);
+    display: flex; align-items: center; justify-content: center;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.2s;
+    z-index: 100;
+    padding: 20px;
+  }
+  .modal-backdrop.show {
+    opacity: 1;
+    pointer-events: auto;
+  }
+  .modal {
+    background: white;
+    border-radius: 18px;
+    padding: 24px 20px;
+    text-align: center;
+    width: 100%;
+    max-width: 300px;
+    transform: scale(0.92);
+    transition: transform 0.2s;
+  }
+  .modal-backdrop.show .modal { transform: scale(1); }
+  .checkmark {
+    width: 60px; height: 60px; border-radius: 50%;
+    background: var(--green);
+    color: white;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 32px; font-weight: 700;
+    margin: 0 auto 16px;
+  }
+  .modal-title {
+    font-size: 18px; font-weight: 700;
+    margin-bottom: 8px;
+  }
+  .modal-body {
+    font-size: 13px; color: var(--slate);
+    line-height: 1.5;
+    margin-bottom: 16px;
+  }
+  .modal-stat {
+    background: var(--card);
+    padding: 10px 12px;
+    border-radius: 8px;
+    margin-bottom: 16px;
+    font-size: 12px;
+    text-align: left;
+  }
+  .modal-stat .row {
+    display: flex; justify-content: space-between;
+    padding: 3px 0;
+  }
+  .modal-stat .label { color: var(--slate); }
+  .modal-stat .val { font-weight: 600; color: var(--ink); }
+  .modal-btn {
+    background: var(--navy); color: white;
+    padding: 12px 20px;
+    border-radius: 10px;
+    font-size: 14px; font-weight: 600;
+    border: none; cursor: pointer;
+    width: 100%;
+  }
+  .modal-btn:hover { background: #1A3A5C; }
+
+  /* ===== Demo helper hint ===== */
+  .hint {
+    position: fixed;
+    bottom: 16px; right: 16px;
+    background: var(--ink);
+    color: white;
+    padding: 8px 14px;
+    border-radius: 20px;
+    font-size: 11px;
+    opacity: 0.65;
+  }
+</style>
+</head>
+<body>
+
+<div class="phone">
+  <div class="screen-container">
+
+    <div class="statusbar">
+      <span>9:41</span>
+      <div class="icons-right"><span>📶</span><span>🔋</span></div>
+    </div>
+
+    <!-- ===================== TRIPS SCREEN ===================== -->
+    <div class="screen active" data-screen="trips">
+      <div class="appheader">
+        <div class="applogo">
+          <div class="icon">♿</div>
+          <span>AccessNY</span>
+        </div>
+        <span class="bell" onclick="showToast('No new alerts')">🔔</span>
+      </div>
+      <div class="content">
+        <div class="route-card">
+          <div class="route-row">
+            <span class="dot from"></span>
+            <span class="label">From</span>
+            <input id="trip-from" value="86 St (Q line)" />
+          </div>
+          <div class="route-divider"></div>
+          <div class="route-row">
+            <span class="dot to"></span>
+            <span class="label">To</span>
+            <input id="trip-to" value="Bowling Green" />
+          </div>
+        </div>
+
+        <div class="confidence">
+          <div class="confidence-header">
+            <span class="confidence-label">TRIP CONFIDENCE</span>
+            <span class="confidence-pill">Caution</span>
+          </div>
+          <div class="confidence-msg">Your destination is accessible — but the elevator at <span id="trip-from-msg">86 St</span> is currently out.</div>
+          <div class="confidence-route" onclick="showToast('Re-routed via 96 St')">
+            <span>↗</span>
+            <span>Try 96 St instead (accessible, 4 min walk)</span>
+          </div>
+        </div>
+
+        <div class="section-label">LIVE STATUS &amp; COMMUNITY RATINGS</div>
+        <div class="section-caption">Refreshed every 24 hours · rated by AccessNY riders</div>
+        <div class="status-list">
+          <div class="status-item">
+            <div>
+              <div class="status-name">86 St (Q)</div>
+              <div class="star-row">
+                <span class="stars">★★☆☆☆</span>
+                <span class="star-meta"><b>2.1</b> today · 47 ratings · <span class="trend-down">↘ down from 3.6</span></span>
+              </div>
+              <div class="status-sub bad">Street → mezzanine elevator out</div>
+            </div>
+            <span class="status-icon bad">✗</span>
+          </div>
+          <div class="status-item">
+            <div>
+              <div class="status-name">96 St (Q)</div>
+              <div class="star-row">
+                <span class="stars">★★★★☆</span>
+                <span class="star-meta"><b>4.3</b> today · 22 ratings · <span class="trend-stable">→ stable</span></span>
+              </div>
+              <div class="status-sub ok">All elevators working</div>
+            </div>
+            <span class="status-icon ok">✓</span>
+          </div>
+          <div class="status-item">
+            <div>
+              <div class="status-name">Bowling Green</div>
+              <div class="star-row">
+                <span class="stars">★★★★★</span>
+                <span class="star-meta"><b>4.8</b> today · 31 ratings · <span class="trend-up">↗ up from 4.5</span></span>
+              </div>
+              <div class="status-sub ok">All elevators working</div>
+            </div>
+            <span class="status-icon ok">✓</span>
+          </div>
+        </div>
+
+        <div class="section-label">SAVED</div>
+        <div class="saved">
+          <div class="saved-item" onclick="setTrip('86 St (Q line)', 'Bowling Green'); showToast('Trip planned: Home → Work')">
+            <div class="saved-icon">🏠</div>
+            <div class="saved-label">Home</div>
+            <div class="saved-name">86 St</div>
+          </div>
+          <div class="saved-item" onclick="setTrip('Bowling Green', '86 St (Q line)'); showToast('Trip planned: Work → Home')">
+            <div class="saved-icon">💼</div>
+            <div class="saved-label">Work</div>
+            <div class="saved-name">Bowling Green</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===================== MAP SCREEN ===================== -->
+    <div class="screen" data-screen="map">
+      <div class="appheader with-back">
+        <span class="back-arrow" onclick="goTo('trips')">‹</span>
+        <span class="header-title">Hazards near you</span>
+      </div>
+      <div class="content">
+        <div class="map-area">
+          <div class="you-here" style="top: 75px; left: 165px;"></div>
+          <div class="map-pin red" style="top: 35px; left: 90px;"></div>
+          <div class="map-pin amber" style="top: 105px; left: 70px;"></div>
+          <div class="map-pin cluster" style="top: 55px; left: 220px;">3</div>
+          <div class="map-pin red" style="top: 115px; left: 255px;"></div>
+          <div class="map-pin amber" style="top: 130px; left: 185px;"></div>
+        </div>
+
+        <div class="section-label">RECENT REPORTS · 0.5 MI</div>
+
+        <div class="hazard-item">
+          <div class="hazard-header">
+            <span class="hazard-type">Broken curb cut</span>
+            <span class="hazard-meta">2h ago</span>
+          </div>
+          <div class="hazard-location">86 St & Lexington Ave · SE corner</div>
+          <span class="hazard-count">3 reports · verified</span>
+        </div>
+
+        <div class="hazard-item">
+          <div class="hazard-header">
+            <span class="hazard-type">Construction blocking sidewalk</span>
+            <span class="hazard-meta">1d ago</span>
+          </div>
+          <div class="hazard-location">3rd Ave & 88 St · west side</div>
+        </div>
+
+        <div class="hazard-item">
+          <div class="hazard-header">
+            <span class="hazard-type">Icy patch</span>
+            <span class="hazard-meta">30m ago</span>
+          </div>
+          <div class="hazard-location">Central Park West entrance · 86 St</div>
+        </div>
+
+        <div class="alerts-toggle" onclick="toggleAlerts()">
+          <div class="toggle-info">
+            <div class="toggle-title">Alerts on my route</div>
+            <div class="toggle-sub">Get notified before you reach a hazard</div>
+          </div>
+          <div class="toggle-switch on" id="alerts-toggle"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===================== REPORT SCREEN ===================== -->
+    <div class="screen" data-screen="report">
+      <div class="appheader with-back">
+        <span class="back-arrow" onclick="goTo('trips')">‹</span>
+        <span class="header-title">Report a hazard</span>
+      </div>
+      <div class="content">
+
+        <div class="photo-mock" onclick="showToast('Photo captured (mock)')">
+          <span class="photo-tag">📷 Photo · auto-tagged with location</span>
+        </div>
+
+        <div class="field-label">Hazard type</div>
+        <div class="pill-group" id="category-pills">
+          <div class="category-pill selected" data-cat="broken_curb_cut">Broken curb cut</div>
+          <div class="category-pill" data-cat="blocked_path">Blocked path</div>
+          <div class="category-pill" data-cat="snow_ice">Snow / ice</div>
+          <div class="category-pill" data-cat="construction">Construction</div>
+          <div class="category-pill" data-cat="other">Other</div>
+        </div>
+
+        <div class="field-label">Location</div>
+        <div class="field has-value">
+          <span>📍 86 St & Lexington Ave</span>
+          <span style="font-size: 11px; color: var(--slate);">Auto · edit</span>
+        </div>
+
+        <div class="field-label">Description (optional)</div>
+        <textarea class="description" id="report-desc">Curb cut is broken at the southeast corner — wheelchair can't get up onto sidewalk safely.</textarea>
+
+        <div class="submit-btn" onclick="submitReport()">Submit report</div>
+        <div class="submit-sub">Sends to NYC 311 · alerts nearby AccessNY users</div>
+
+      </div>
+    </div>
+
+    <!-- ===================== PROFILE / GET HELP SCREEN ===================== -->
+    <div class="screen" data-screen="profile">
+      <div class="appheader with-back">
+        <span class="back-arrow" onclick="goTo('trips')">‹</span>
+        <span class="header-title">Get help</span>
+      </div>
+      <div class="content">
+
+        <div class="section-label">REPORT &amp; ASSISTANCE</div>
+
+        <a href="tel:311" class="hotline-card">
+          <div class="hotline-icon">311</div>
+          <div class="hotline-body">
+            <div class="hotline-name">NYC 311</div>
+            <div class="hotline-sub">Sidewalk &amp; accessibility complaints, broken curb cuts, ADA violations</div>
+          </div>
+          <span class="hotline-arrow">📞</span>
+        </a>
+
+        <a href="tel:511" class="hotline-card">
+          <div class="hotline-icon amber-bg">511</div>
+          <div class="hotline-body">
+            <div class="hotline-name">MTA / 511</div>
+            <div class="hotline-sub">Elevator outage status, transit info, service alerts</div>
+          </div>
+          <span class="hotline-arrow">📞</span>
+        </a>
+
+        <a href="tel:8773372017" class="hotline-card">
+          <div class="hotline-icon green-bg">♿</div>
+          <div class="hotline-body">
+            <div class="hotline-name">Access-A-Ride</div>
+            <div class="hotline-sub">MTA paratransit · trip scheduling &amp; assistance</div>
+          </div>
+          <span class="hotline-arrow">📞</span>
+        </a>
+
+        <div class="section-label" style="margin-top: 20px;">NYC MOBILITY PARTNERS</div>
+
+        <a href="https://www.dollaride.com/" target="_blank" rel="noopener" class="hotline-card">
+          <div class="hotline-icon" style="background: var(--info); color: #FFF; font-size: 18px;">D</div>
+          <div class="hotline-body">
+            <div class="hotline-name">Dollaride</div>
+            <div class="hotline-sub">NYC partner · electrifying commuter van fleets in underserved communities</div>
+          </div>
+          <span class="hotline-arrow">↗</span>
+        </a>
+
+        <div class="section-label" style="margin-top: 20px;">GET A RIDE</div>
+
+        <a href="https://m.uber.com/" target="_blank" rel="noopener" class="hotline-card">
+          <div class="hotline-icon" style="background: #000; color: #FFF; font-size: 18px;">U</div>
+          <div class="hotline-body">
+            <div class="hotline-name">Uber</div>
+            <div class="hotline-sub">Request a ride · UberWAV available for wheelchair access</div>
+          </div>
+          <span class="hotline-arrow">↗</span>
+        </a>
+
+        <div class="section-label" style="margin-top: 20px;">EMERGENCY</div>
+
+        <a href="tel:911" class="hotline-card emergency">
+          <div class="hotline-icon red-bg">911</div>
+          <div class="hotline-body">
+            <div class="hotline-name">Emergency · 911</div>
+            <div class="hotline-sub">Immediate danger, injury, medical emergency</div>
+          </div>
+          <span class="hotline-arrow">📞</span>
+        </a>
+
+      </div>
+    </div>
+
+    <!-- ===================== BOTTOM NAV ===================== -->
+    <div class="bottomnav">
+      <div class="navitem active" data-tab="trips" onclick="goTo('trips')">
+        <span class="icon">🗺️</span><span>Trips</span>
+      </div>
+      <div class="navitem" data-tab="report" onclick="goTo('report')">
+        <span class="icon">🚩</span><span>Report</span>
+      </div>
+      <div class="navitem" data-tab="map" onclick="goTo('map')">
+        <span class="icon">📍</span><span>Map</span>
+      </div>
+      <div class="navitem" data-tab="profile" onclick="goTo('profile')">
+        <span class="icon">👤</span><span>Profile</span>
+      </div>
+    </div>
+
+    <!-- ===================== TOAST ===================== -->
+    <div class="toast" id="toast"></div>
+
+    <!-- ===================== SUCCESS MODAL ===================== -->
+    <div class="modal-backdrop" id="success-modal">
+      <div class="modal">
+        <div class="checkmark">✓</div>
+        <div class="modal-title">Report submitted</div>
+        <div class="modal-body">Thanks for making NYC more accessible. Your report is now active in two places.</div>
+        <div class="modal-stat">
+          <div class="row"><span class="label">NYC 311 ticket</span><span class="val" id="ticket-id">#MOCK-12345</span></div>
+          <div class="row"><span class="label">Nearby riders alerted</span><span class="val">3</span></div>
+          <div class="row"><span class="label">Status</span><span class="val" style="color: var(--green)">Open</span></div>
+        </div>
+        <button class="modal-btn" onclick="closeModal()">Done</button>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<div class="hint">Click around — the prototype is fully interactive</div>
+
+<script>
+  // ===== Navigation =====
+  function goTo(screenName) {
+    document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+    document.querySelector(`.screen[data-screen="${screenName}"]`).classList.add('active');
+    document.querySelectorAll('.navitem').forEach(n => n.classList.remove('active'));
+    document.querySelector(`.navitem[data-tab="${screenName}"]`).classList.add('active');
+    // scroll content back to top
+    const content = document.querySelector('.screen.active .content');
+    if (content) content.scrollTop = 0;
+  }
+
+  // ===== Toast =====
+  let toastTimer = null;
+  function showToast(msg) {
+    const t = document.getElementById('toast');
+    t.textContent = msg;
+    t.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => t.classList.remove('show'), 1800);
+  }
+
+  // ===== Trip planner =====
+  function setTrip(from, to) {
+    document.getElementById('trip-from').value = from;
+    document.getElementById('trip-to').value = to;
+    updateTripMsg();
+  }
+  function updateTripMsg() {
+    // strip parenthetical for short display
+    const from = document.getElementById('trip-from').value.split(' (')[0];
+    document.getElementById('trip-from-msg').textContent = from;
+  }
+  document.getElementById('trip-from').addEventListener('input', updateTripMsg);
+
+  // ===== Report form =====
+  document.querySelectorAll('#category-pills .category-pill').forEach(pill => {
+    pill.addEventListener('click', () => {
+      document.querySelectorAll('#category-pills .category-pill').forEach(p => p.classList.remove('selected'));
+      pill.classList.add('selected');
+    });
+  });
+
+  function submitReport() {
+    // generate a random-ish mock ticket id
+    const id = 'M' + Math.floor(100000 + Math.random() * 900000);
+    document.getElementById('ticket-id').textContent = '#' + id;
+    document.getElementById('success-modal').classList.add('show');
+  }
+
+  function closeModal() {
+    document.getElementById('success-modal').classList.remove('show');
+    // Navigate to map so the user sees their report would appear there
+    setTimeout(() => goTo('map'), 200);
+  }
+
+  // ===== Alerts toggle =====
+  function toggleAlerts() {
+    const t = document.getElementById('alerts-toggle');
+    t.classList.toggle('on');
+    showToast(t.classList.contains('on') ? 'Route alerts on' : 'Route alerts off');
+  }
+</script>
+
+</body>
+</html>
