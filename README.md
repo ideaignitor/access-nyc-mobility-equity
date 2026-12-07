@@ -14,8 +14,8 @@ best-served corridor (Lexington Av) and the worst-served (West End, Brooklyn).
 
 ## What's in this repo
 
-- **`NYC_Mobility_Equity_Explorer.pptx`** — 14-slide pitch deck (3-minute version)
-- **`dashboard.html`** — Interactive equity dashboard for city agencies. 
+- **`NYC_Mobility_Equity_Explorer.pdf`** — 14-slide pitch deck (3-minute version)
+- **`dashboard_for_slide.png`** — Interactive equity dashboard for city agencies. 
   Live MTA + NYC 311 data. Borough rankings, neighborhood corridors, 
   and a prioritized investment queue.
 - **`accessny_app.html`** — Fully clickable rider app prototype (AccessNY). 
