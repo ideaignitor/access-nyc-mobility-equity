@@ -12,24 +12,23 @@ Manhattan is 42% accessible. Brooklyn is 25%. Drill down to specific
 neighborhoods and the gap nearly doubles — 26.8 points between the 
 best-served corridor (Lexington Av) and the worst-served (West End, Brooklyn).
 
+## Try the demos
+
+- **[Equity Dashboard](https://ideaignitor.github.io/access-nyc-mobility-equity/dashboard.html)** — What NYC DOT and MTA accessibility officers would see. Live MTA + NYC 311 data pulls, borough rankings, neighborhood corridors, and a prioritized investment queue.
+- **[AccessNY Rider App](https://ideaignitor.github.io/access-nyc-mobility-equity/accessny_app.html)** — What disabled New Yorkers would carry in their pocket. Fully clickable prototype — try the Trips → Report → Map flow to see the loop close.
+
+Both open directly in your browser — no download, no sign-in required.
+
 ## What's in this repo
 
 - **`NYC_Mobility_Equity_Explorer.pdf`** — 14-slide pitch deck (3-minute version)
-- **`dashboard_for_slide.png`** — Interactive equity dashboard for city agencies. 
-  Live MTA + NYC 311 data. Borough rankings, neighborhood corridors, 
-  and a prioritized investment queue.
-- **`accessny_app.html`** — Fully clickable rider app prototype (AccessNY). 
-  Real-time elevator status, 24-hour community ratings, one-tap 311 
-  hazard reporting, backup ride options.
-- **`charts.html`** — Source file for the three data visualizations 
-  (borough ranking, equity gap, neighborhood corridors).
-
-## Try the demos
-
-- **[Equity Dashboard](https://ideaignitor.github.io/access-nyc-mobility-equity/dashboard.html)** — What NYC DOT and MTA accessibility officers would see
-- **[AccessNY Rider App](https://ideaignitor.github.io/access-nyc-mobility-equity/accessny_app.html)** — What disabled New Yorkers would carry in their pocket
-
-Both open directly in your browser — no download, no sign-in required.
+- **`dashboard.html`** — Interactive equity dashboard (live version) — click "Pull live MTA data" or "Pull live 311 data" inside the app to see real fetches from data.ny.gov and data.cityofnewyork.us
+- **`accessny_app.html`** — Fully clickable rider app prototype (AccessNY) with real-time elevator status, 24-hour community ratings, one-tap 311 hazard reporting workflow, and backup ride options
+- **`charts.html`** — Source file for the three data visualizations (borough ranking, equity gap, neighborhood corridors)
+- **`dashboard_for_slide.png`** — Static dashboard image used in the pitch deck
+- **`graph_equity_gap.png`, `graph_neighborhood_lines.png`** — Chart images from the deck
+- **`PITCH_SCRIPT_3MIN.md`** — 3-minute pitch script with talking points per slide
+- **`VIDEO_STORYBOARD.md`** — 30-second promotional video storyboard
 
 ## Data sources (all public)
 
@@ -48,7 +47,7 @@ Both open directly in your browser — no download, no sign-in required.
 ## About
 
 Built by [Kay Richardson](https://kayrichardson.co) — solo founder of 
-Next of Kin Plan (NOKP) and O'Riio. Solo builder, established speaker, 
+Next of Kin Plan (NOKP) and O'Riio. Established speaker, author, and 
 former licensed occupational therapy practitioner.
 
 If you're at NYC DOT, MTA, NYC Council, or a partner org that should 
