@@ -23,16 +23,13 @@ best-served corridor (Lexington Av) and the worst-served (West End, Brooklyn).
   hazard reporting, backup ride options.
 - **`charts.html`** — Source file for the three data visualizations 
   (borough ranking, equity gap, neighborhood corridors).
-- **`PITCH_SCRIPT_3MIN.md`** — 3-minute pitch script with talking points per slide.
-- **`VIDEO_STORYBOARD.md`** — 30-second promotional video storyboard.
 
 ## Try the demos
 
-- **The equity dashboard:** Open `dashboard.html` in any browser. 
-  Click "Pull live MTA data" or "Pull live 311 data" to see live data 
-  fetches from data.ny.gov and data.cityofnewyork.us.
-- **The rider app:** Open `accessny_app.html` in any browser. 
-  Fully clickable — try the Trips → Report → Map flow to see the loop close.
+- **[Equity Dashboard](https://ideaignitor.github.io/access-nyc-mobility-equity/dashboard.html)** — What NYC DOT and MTA accessibility officers would see
+- **[AccessNY Rider App](https://ideaignitor.github.io/access-nyc-mobility-equity/accessny_app.html)** — What disabled New Yorkers would carry in their pocket
+
+Both open directly in your browser — no download, no sign-in required.
 
 ## Data sources (all public)
 
